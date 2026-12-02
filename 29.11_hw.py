@@ -35,3 +35,16 @@ while True:
     text = text.replace(word, word.upper())
 
 print("Результат: ", text)
+
+# Завдання 3. Користувач вводить текст. Порахуйте скільки в ньому
+# речень
+
+text = input("Введіть текст: ")
+
+count = 0
+
+for symbol in text:
+    if symbol == "." or symbol == "!" or symbol == "?":
+        count += 1
+
+print(f"Кількість речень: {count}")
