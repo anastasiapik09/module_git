@@ -89,3 +89,20 @@ if symbol in text:
     print("Індекс символу: ", index)
 else:
     print("Такого символу немає в рядку")
+
+# Завдання 8. Користувач вводить рядок та символ. Виведіть усі
+# індекси цього символу, якщо він зустрічається декілька
+# разів.
+
+text = input("Введіть рядок: ")
+symbol = input("Введіть символ: ")
+
+found = False
+
+for i in range(len(text)):
+    if text[i] == symbol:
+        print("Індекс символу:", i)
+        found = True
+
+if not found:
+    print("Такого символу немає в рядку.")
