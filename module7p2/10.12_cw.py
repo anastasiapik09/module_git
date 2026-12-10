@@ -56,3 +56,24 @@ names = ["Анна", "Андрій", "Олег", "Олександр", "Марі
 filtered_names = find_names(names, "а")
 
 print(filtered_names)
+
+# Завдання 3
+# Напишіть функцію яка видаляє певний елемент зі
+# списку.
+# Параметри:
+# ● list – список елементів
+# ● str – елемент для видалення
+# Функція нічого не повертає, список повинен
+# змінитися за межами функції
+
+
+def remove_item(items, element):
+    if element in items:
+        items.remove(element)
+
+
+products = ["Молоко", "Хліб", "Яйця", "Сир"]
+
+remove_item(products, "Хліб")
+
+print(products)
