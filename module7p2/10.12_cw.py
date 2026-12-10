@@ -32,3 +32,27 @@ show_list(products, "Вміст кошика")
 # Результат: list – список імен, які починаються на
 # потрібну літеру
 # Виправіть помилку в коді
+
+# Має бути:
+# 1. for name in names. Потрібно перебирати імена, а не їхні індекси.
+# 2. name[0]. Перша літера має індекс 0
+# 3. == . Для порівняння використовуємо ==
+# 4. append(name). Додаємо ціле ім'я, а не літеру.
+# 5. return correct_names. Повертаємо відфільтрований список.
+# 6. find_names(names, "а"). Аргументи мають відповідати порядку параметрів функції.
+
+
+def find_names(names, letter):
+    correct_names = []
+
+    for name in names:
+        if name[0].lower() == letter.lower():
+            correct_names.append(name)
+
+    return correct_names
+
+
+names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
+filtered_names = find_names(names, "а")
+
+print(filtered_names)
