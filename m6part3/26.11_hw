@@ -1,0 +1,15 @@
+my_list = ["хліб", "молоко", "яйця", "сир", "яблука"]
+friend_list = ["молоко", "банани", "яйця", "сік", "печиво"]
+
+all_products = my_list + friend_list
+
+unique_products = list(set(all_products))
+
+common_products = list(set(my_list) & set(friend_list))
+
+my_unique_products = list(set(my_list) - set(friend_list))
+
+print("Усі товари:", all_products)
+print("Товари без повторень:", unique_products)
+print("Спільні товари:", common_products)
+print("Тільки у моєму списку:", my_unique_products)
