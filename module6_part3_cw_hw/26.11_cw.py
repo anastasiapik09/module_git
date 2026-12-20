@@ -76,3 +76,25 @@ while True:
 
 print("Додатні числа:", positive)
 print("Від'ємні числа:", negative)
+
+# Завдання 4
+# Користувач вводить зарплати співробітників, поки не
+# введе -1. Після чого вводить відсоток на який треба
+# збільшити усім зарплату.
+# Виведіть нові зарплати
+
+salaries = []
+
+while True:
+    salary = int(input("Введіть зарплату співробітника (-1 для завершення): "))
+
+    if salary == -1:
+        break
+
+    salaries.append(salary)
+
+percent = int(input("На скільки відсотків збільшити зарплату? "))
+
+for salary in salaries:
+    new_salary = salary + salary * percent / 100
+    print("Нова зарплата: ", new_salary)
