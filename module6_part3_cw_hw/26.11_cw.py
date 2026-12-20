@@ -120,3 +120,80 @@ print("Температури: ", temperatures)
 for i in range(1, days):
     difference = temperatures[i] - temperatures[i - 1]
     print(f"Різниця температур за {i + 1}-й день: {difference}")
+
+# Завдання 6
+# Створіть застосунок банк. Є список з рахунками
+# клієнтів.
+# Користувач вибирає одну з команд
+# ● Додати клієнта
+# ● Видалити клієнта
+# ● Поповнити рахунок
+# ● Зняти кошти
+# ● Вихід
+# При додаванні клієнта, добавте рахунок в 0грн в
+# кінець списку.
+# В інших випадках запросіть ID(індекс) клієнта і якщо
+# він вірний, то проведіть операцію
+
+accounts = []
+
+while True:
+    print("\n=== БАНК ===")
+    print("1. Додати клієнта")
+    print("2. Видалити клієнта")
+    print("3. Поповнити рахунок")
+    print("4. Зняти кошти")
+    print("5. Вихід")
+
+    choice = input("Виберіть команду: ")
+
+    if choice == "1":
+        accounts.append(0)
+        print("Клієнта додано!")
+
+    elif choice == "2":
+        client_id = int(input("Введіть ID клієнта: "))
+
+        if 0 <= client_id < len(accounts):
+            accounts.pop(client_id)
+            print("Клієнта видалено!")
+        else:
+            print("Неправильний ID клієнта.")
+
+    elif choice == "3":
+        client_id = int(input("Введіть ID клієнта: "))
+
+        if 0 <= client_id < len(accounts):
+            amount = float(input("Введіть суму поповнення: "))
+            if amount > 0:
+                accounts[client_id] += amount
+                print("Рахунок поповнено!")
+            else:
+                print("Сума повинна бути більшою за 0.")
+        else:
+            print("Неправильний ID клієнта.")
+
+    elif choice == "4":
+        client_id = int(input("Введіть ID клієнта: "))
+
+        if 0 <= client_id < len(accounts):
+            amount = float(input("Введіть суму зняття: "))
+
+            if amount > 0 and amount <= accounts[client_id]:
+                accounts[client_id] -= amount
+                print("Кошти знято!")
+            elif amount <= 0:
+                print("Сума повинна бути більшою за 0.")
+            else:
+                print("Недостатньо коштів на рахунку.")
+        else:
+            print("Неправильний ID клієнта.")
+
+    elif choice == "5":
+        print("Дякуємо за використання нашого банку!")
+        break
+
+    else:
+        print("Невідома команда.")
+
+    print("Рахунки клієнтів:", accounts)
